@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  --vanilla-cream: #FFF8ED;
+  --soft-blush: #F2D9DF;
+  --dusty-rose: #C9919F;
+  --deep-berry: #8C414D;
+  --chocolate-brown: #4D302B;
+  --chocolate-deep: #3A221E;
+  --antique-gold: #C5A17B;
+  --antique-gold-deep: #8A653E;
+}
+
+@layer base {
+  html {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--vanilla-cream);
+    color: var(--chocolate-brown);
+    scroll-padding-top: 6rem;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-stationery {
+    font-family: 'Lora', Georgia, serif;
+  }
+
+  .font-script {
+    font-family: 'Pinyon Script', cursive;
+  }
+}
+
+/* Soft cream & blush vertical patisserie stripes (Hero & Invitation CTA) */
+.patisserie-blush-stripes {
+  background-color: #FFF8ED;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(242, 217, 223, 0.36) 0px,
+    rgba(242, 217, 223, 0.36) 28px,
+    rgba(255, 248, 237, 0.92) 28px,
+    rgba(255, 248, 237, 0.92) 56px
+  );
+}
+
+/* Crisp compact awning stripe for header trim */
+.awning-trim {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #F2D9DF 0px,
+    #F2D9DF 16px,
+    #FFF8ED 16px,
+    #FFF8ED 32px
+  );
+}
+
+/* Subtle antique beige gingham for stationery mats */
+.gingham-linen {
+  background-color: #FFF8ED;
+  background-image:
+    linear-gradient(90deg, rgba(197, 161, 123, 0.085) 50%, transparent 50%),
+    linear-gradient(rgba(197, 161, 123, 0.085) 50%, transparent 50%);
+  background-size: 24px 24px;
+}
+
+/* Subtle fine antique stationery paper texture */
+.stationery-paper {
+  background-color: #FFFCF6;
+  background-image: radial-gradient(rgba(77, 48, 43, 0.025) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Scalloped vintage paper bottom edge */
+.scalloped-awning-edge {
+  height: 11px;
+  background-image: radial-gradient(
+    circle at 11px 0,
+    rgba(255, 248, 237, 0.96) 10px,
+    rgba(197, 161, 123, 0.48) 10.5px,
+    transparent 11.5px
+  );
+  background-size: 22px 11px;
+  background-repeat: repeat-x;
+}
+
+/* Scalloped card top motif */
+.scallop-top-trim {
+  height: 10px;
+  background-image: radial-gradient(
+    circle at 10px 10px,
+    #FFFCF6 9.5px,
+    rgba(201, 145, 159, 0.45) 10px,
+    transparent 10.5px
+  );
+  background-size: 20px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Gentle logo entrance */
+@keyframes gentleSettle {
+  from {
+    opacity: 0;
+    transform: translateY(-3px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.logo-entrance {
+  animation: gentleSettle 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle section entrance */
+@keyframes softReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.soft-reveal {
+  animation: softReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle floating heart confirmation on inquiry ready */
+@keyframes heartFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.06);
+  }
+}
+
+.heart-float {
+  animation: heartFloat 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .logo-entrance,
+  .soft-reveal,
+  .heart-float {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
